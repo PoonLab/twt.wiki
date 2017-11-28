@@ -1,6 +1,6 @@
-## treeswithintrees
+# treeswithintrees
 
-### Description
+## Description
 [treeswithintrees](http://github.com/PoonLab/twt) (twt) is an R package for the [coalescent](https://en.wikipedia.org/wiki/Coalescent_theory) (reverse time) simulation of host (transmission) trees and pathogen trees within host trees.  It is designed to be flexible so that it can accommodate a range of models at different levels of diversity, such as:
 * [compartmental epidemic models](https://en.wikipedia.org/wiki/Compartmental_models_in_epidemiology), *e.g.,* susceptible-infected-recovered (SIR) models
 * [cospeciation](https://en.wikipedia.org/wiki/Cospeciation)/cophylogeny models
@@ -10,7 +10,7 @@ twt attempts to accommodate these models with a common set of basic components: 
 
 Like many other simulation programs, twt uses a conventional [Gillespie method](https://en.wikipedia.org/wiki/Gillespie_algorithm) to sample a sequence of discrete stochastic events over reverse time.  If a host tree is not specified by the user, then the host/transmission tree is simulated while simulating the coalescence of the pathogen lineages within the hosts.  Otherwise, the timing and direction of transmission events are parsed from the user tree and set as fixed events in the simulation.
 
-### Major topics
+## Major topics
 * [Input specification](Input-Specification)
 * [Running the simulation](Simulation)
 
