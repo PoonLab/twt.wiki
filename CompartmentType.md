@@ -4,9 +4,12 @@ A [CompartmentType](CompartmentType) is an object representing a category of Com
 ```yaml
 CompartmentTypes:
   <label>:
-    transmission.rates: ()
-    migration.rates: ()
+    transmission.rates: {<CompartmentType>: <rate>, ...}
+    migration.rates: {<CompartmentType>: <rate>, ...}
     coalescent.rate: <value|R expression>
     bottleneck.size: <value|R expression>
 ```
 
+## Description
+* `label` is a unique string identifier that is used to associate individual [Compartment](Compartment) objects as instances of this CompartmentType.
+* `transmission.rates` is a dictionary of transmission rates from specific CompartmentTypes.  
