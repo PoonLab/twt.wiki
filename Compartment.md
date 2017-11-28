@@ -1,4 +1,4 @@
-A [Compartment](Compartment) is an object representing an individual host environment that may contain one or more pathogen lineages.  
+A [Compartment](Compartment) is an object representing an individual host environment that may contain one or more pathogen lineages.  Lineages within the compartment are assumed to comprise a single, well-mixed population.  Lineages can only coalesce with other lineages that are located in the same compartment.
 
 ## YAML template
 ```yaml
