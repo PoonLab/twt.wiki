@@ -7,6 +7,7 @@ Lineages:
     type: <reference to LineageType object>
     sampling.time: <sampling time of pathogen>
     host: <reference to Compartment object at sampling time>
+    pop.size: <propagate to replicate Lineage objects>
 ```
 
 ## Arguments
@@ -14,6 +15,7 @@ Lineages:
 * `type` identifies the [LineageType](LineageType) that this Lineage object is an instance of.
 * `sampling.time` records the time at which the pathogen was sampled.
 * `host` records the source from where the pathogen was sampled from, and is a reference to a Compartment object.  The `host` will change as the Lineage object is traced back in time. 
+* `pop.size` is a convenience parameter that is used to generate two or more Lineage objects belonging to the same `host` Compartment object. If `pop.size` is set to an integer value greater than 1, then `sampling.time` accepts either a single integer value to be applied to all Lineage objects, or a vector of equal length to `pop.size` specifying individual sampling times. 
 
 
 ## Details
