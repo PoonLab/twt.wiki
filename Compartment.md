@@ -19,7 +19,10 @@ Compartments:
 
 ## Details
 
-A Compartment that does not contain any sampled lineages may be an unsampled infected host or a susceptible host.  A compartment is implicitly infected if it converges to a transmission event where it is the recipient and not the source.  A susceptible host compartment is a special type that has a zero transmission rate, and serves only to modulate the transmission rates over time. Consequently, they are not tracked as individual instances.
+* A compartment is implicitly infected at the time of a transmission event where it is the recipient and not the source.  We assume that there are no lineages in the compartment prior to infection.  
+* Additional lineages may be transferred into the compartment subsequent to infection (superinfection, migration).
+* A Compartment that does not contain any sampled lineages may be an unsampled infected host (and still a potential source of transmission) or a susceptible host.  
+* A susceptible host compartment is a special type that has a zero transmission rate, has no source, and serves only to modulate the transmission rates over time.  Consequently, they are not tracked as individual instances.
 
 ## Examples
 
