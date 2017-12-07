@@ -26,7 +26,7 @@ CompartmentType:
   'host':
     transmission.rates: ()
     migration.rates: ()
-    coalescent.rate: 0.01  # per lineage pair (reciprocal of effective population size)
+    effective.size: 10  # 0.1 coalescence rate per lineage pair
     bottleneck.size: undefined  # not relevant
 Compartments:
   'A':
