@@ -1,3 +1,26 @@
+## Overview
+
+Simulation for *treeswithintrees* (twt) occurs in two stages unless the user provides a transmission (host) tree as an input.  The first stage generates the transmission (outer) tree, and the second stage generates the pathogen (inner) tree given the outer tree.
+
+First, *twt* simulates the transmission tree given the numbers of sampled and unsampled infected hosts and uninfected hosts.  Accounting for the unsampled and uninfected hosts is necessary to determine the rate that sampled infections converge to transmission events going back in time.  Note that the transmission tree may contain singleton nodes where a branch of the transmission history switches from a sampled host to its source unsampled host.
+
+Second, *twt* fixes the transmission tree and simulates the pathogen tree within it, with set migration and coalescent rates and bottleneck sizes.  Note that since we have fixed the transmission tree, it is no longer necessary to track unsampled and uninfected hosts.  
+
+In general, simulations proceed back in time and consist of *fixed* and *random* events.  Random events are determined by the rate parameters associated with each potential event, and we assume exponential waiting times (constant rates) to the next random event.  Fixed events are predetermined and override random events.
+
+## Simulating the outer tree
+
+The fixed events for simulating the outer tree are the sampling times of the sampled hosts.  
+
+The random events are the convergence of hosts to transmission events.  These may involve the transmission from either a sampled or an unsampled host to an uninfected (susceptible) host.  Consequently, the overall rate that a sampled host coalesces with another host is proportional to:
+* the intrinsic transmission rate of the CompartmentType of the source (beta).  
+* the number of sampled or unsampled infected individuals of the CompartmentType of the source
+* the number of uninfected individuals of the CompartmentType of the recipient
+These are all parameters that have to be specified by the user.
+
+## Simulating the inner tree
+
+
 ## Inputs
 
 | Input | Class | Value | Required | 
@@ -6,6 +29,7 @@
 | Sample locations | Lineage | Compartment | Yes |
 | Number of unsampled lineages | CompartmentType | Numeric | No? |
 | Number of uninfected members | CompartmentType | Numeric | No? |
+
 
 ## Summary
 
