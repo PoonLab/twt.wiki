@@ -1,6 +1,6 @@
 ## Overview
 
-Simulation for *treeswithintrees* (twt) occurs in two stages unless the user provides a transmission (host) tree as an input.  The first stage generates the transmission (outer) tree, and the second stage generates the pathogen (inner) tree given the outer tree.
+Simulation for **treeswithintrees** (*twt*) occurs in two stages unless the user provides a transmission (host) tree as an input.  The first stage generates the transmission (outer) tree, and the second stage generates the pathogen (inner) tree given the outer tree.
 
 First, *twt* simulates the transmission tree given the numbers of sampled and unsampled infected hosts and uninfected hosts.  Accounting for the unsampled and uninfected hosts is necessary to determine the rate that sampled infections converge to transmission events going back in time.  Note that the transmission tree may contain singleton nodes where a branch of the transmission history switches from a sampled host to its source unsampled host.
 
@@ -17,6 +17,11 @@ The random events are the convergence of hosts to transmission events.  These ma
 * the number of sampled or unsampled infected individuals of the CompartmentType of the source
 * the number of uninfected individuals of the CompartmentType of the recipient
 These are all parameters that have to be specified by the user.
+
+For now, we assume that the total population size of hosts (*N*) is constant over time.  Suppose there is only one CompartmentType.  At time `0` (the present), the number of sampled infected hosts be *I*, unsampled infected hosts be *I'*, and uninfected hosts be *S*.  *N=I+I'+S* for all times `t`.  Let's say we've sampled two infected hosts at `t=0` (*I=2*) and that there are a total of *N=100* individuals in the population.  If all 
+
+In future work, we are going to allow pathogen lineages to vary in transmission rates through the LineageType object, which will introduce a fourth term into calculating the net transmission rate between source and recipient CompartmentTypes.
+
 
 ## Simulating the inner tree
 
