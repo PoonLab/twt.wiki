@@ -31,6 +31,7 @@ At this stage, we have fixed the outer tree.  The fixed events for simulating th
 The random events for simulating the inner tree are: 
 * The coalescence of two Lineages in the same host.  Lineages in different hosts cannot coalesce.  The Lineages that coalesce are no longer active (i.e., "not extant") --- they cannot coalesce with other Lineages, migrate to another host, or be involved in a transmission bottleneck.  Instead, they are both replaced by one ancestral Lineage that assumes an "extant" status.  This ancestral lineage is also considered to be "sampled", even though it has not been directly observed. 
 * The migration of a Lineage to another host.  Migrations occur at an intrinsic rate that is defined by the source and destination CompartmentTypes and is set by the user, and is proportional to the pathogen population size in the source Compartment.  For now, we have to make the simplifying assumption that this population size is the same as that determines the coalescence rate (i.e., the effective population size).  
+* The transmission bottleneck.  We assume that the bottleneck is a random sample of the Lineages that have not yet coalesced by the time we reach the transmission event for that host.  It is more complicated than this because the bottleneck is determining how many viruses are transmitted from the source to the recipient host going forward in time, whereas we are tracking the provenance of sampled Lineages.  
 
 
 ## Inputs
