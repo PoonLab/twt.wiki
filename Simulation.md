@@ -1,29 +1,36 @@
-## Overview
+## Summary
 
 Simulation for **treeswithintrees** (*twt*) occurs in two stages unless the user provides a transmission (host) tree as an input.  The first stage generates the transmission (outer) tree, and the second stage generates the pathogen (inner) tree given the outer tree.
 
-First, *twt* simulates the transmission tree given the numbers of sampled and unsampled infected hosts and uninfected hosts.  Accounting for the unsampled and uninfected hosts is necessary to determine the rate that sampled infections converge to transmission events going back in time.  Note that the transmission tree may contain singleton nodes where a branch of the transmission history switches from a sampled host to its source unsampled host.
+First, *twt* simulates the transmission (outer) tree given the numbers of sampled and unsampled infected hosts and uninfected hosts.  Accounting for the unsampled and uninfected hosts is necessary to determine the rate that sampled infections converge to transmission events going back in time.  Note that the transmission tree may contain singleton nodes where a branch of the transmission history switches from a sampled host to an unsampled source host.
 
-Second, *twt* fixes the transmission tree and simulates the pathogen tree within it, with set migration and coalescent rates and bottleneck sizes.  Note that since we have fixed the transmission tree, it is no longer necessary to track unsampled and uninfected hosts.  
+Second, *twt* fixes the transmission tree and simulates the pathogen tree within it, with user-specified rates of migration and coalescence and transmission bottleneck sizes.  Note that since we have fixed the transmission tree, it is no longer necessary to track unsampled and uninfected hosts.  
 
-In general, simulations proceed back in time and consist of *fixed* and *random* events.  Random events are determined by the rate parameters associated with each potential event, and we assume exponential waiting times (constant rates) to the next random event.  Fixed events are predetermined and override random events.
+In general, simulations proceed back in time and consist of *fixed* and *random* events.  The timing of random events are determined by the rate parameters associated with each potential event, and we assume exponential waiting times (constant rates) to the next random event.  Fixed events are predetermined and override random events -- in other words, if the waiting time to any random event is further back in time than the next fixed event, then we resolve that fixed event and restart the simulation from that time point.
+
 
 ## Simulating the outer tree
 
-The fixed events for simulating the outer tree are the sampling times of the sampled hosts.  
+The fixed events for simulating the outer tree are the sampling times of the sampled hosts.  There must be, by definition, at least one sampled host at the initial time `t=0`.
 
-The random events are the convergence of hosts to transmission events.  These may involve the transmission from either a sampled or an unsampled host to an uninfected (susceptible) host.  Consequently, the overall rate that a sampled host coalesces with another host is proportional to:
+The random events are the convergence of hosts back in time to transmission events.  These may involve the transmission from either a sampled or an unsampled host to an uninfected (susceptible) host.  As a result, every transmission increments the number of uninfected hosts by one.  The overall rate that a sampled host coalesces with another host is proportional to:
 * the intrinsic transmission rate of the CompartmentType of the source (beta).  
 * the number of sampled or unsampled infected individuals of the CompartmentType of the source
 * the number of uninfected individuals of the CompartmentType of the recipient
 These are all parameters that have to be specified by the user.
 
-For now, we assume that the total population size of hosts (*N*) is constant over time.  Suppose there is only one CompartmentType.  At time `0` (the present), the number of sampled infected hosts be *I*, unsampled infected hosts be *I'*, and uninfected hosts be *S*.  *N=I+I'+S* for all times `t`.  Let's say we've sampled two infected hosts at `t=0` (*I=2*) and that there are a total of *N=100* individuals in the population.  If all 
+For now, we assume that the total population size of hosts (*N*) is constant over time.  Suppose there is only one CompartmentType.  At time `0` (the present), the number of sampled infected hosts be *I*, unsampled infected hosts be *I'*, and uninfected hosts be *S*.  *N=I+I'+S* for all times `t`.  Let's say we've sampled two infected hosts at `t=0` (*I=2*) and that there are a total of *N=100* individuals in the population.  
 
 In future work, we are going to allow pathogen lineages to vary in transmission rates through the LineageType object, which will introduce a fourth term into calculating the net transmission rate between source and recipient CompartmentTypes.
 
 
 ## Simulating the inner tree
+
+At this stage, we have fixed the outer tree.  The fixed events for simulating the inner tree are the sampling times of pathogen lineages within the sampled hosts, and the transmission events.  The sampling of a host is defined by the sampling of at least one lineage within that host.  There may be more than one pathogen lineage sampled from a host, and they may be sampled at different points in time.  In other words, the earlier sampling of a lineage is a fixed event that eventually occurs as we follow a sampled host back in time.  For all sampled lineages, we track those that have been sampled at time `t` and those that have yet to be sampled as separate lists.
+
+The random events for simulating the inner tree are: 
+* The coalescence of two Lineages in the same host.  Lineages in different hosts cannot coalesce.  The Lineages that coalesce are no longer active (i.e., "not extant") --- they cannot coalesce with other Lineages, migrate to another host, or be involved in a transmission bottleneck.  Instead, they are both replaced by one ancestral Lineage that assumes an "extant" status.  This ancestral lineage is also considered to be "sampled", even though it has not been directly observed. 
+* The migration of a Lineage to another host.  Migrations occur at an intrinsic rate that is defined by the source and destination CompartmentTypes and is set by the user, and is proportional to the pathogen population size in the source Compartment.  For now, we have to make the simplifying assumption that this population size is the same as that determines the coalescence rate (i.e., the effective population size).  
 
 
 ## Inputs
