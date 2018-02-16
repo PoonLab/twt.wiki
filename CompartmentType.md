@@ -4,7 +4,9 @@ A [CompartmentType](CompartmentType) is an object representing a category of Com
 ```yaml
 CompartmentTypes:
   <label>:
-    transmission.rates: {<CompartmentType>: <rate>, ...}
+    unsampled: <value>
+    susceptible: <value>
+    branching.rates: {<CompartmentType>: <rate>, ...}
     migration.rates: {<CompartmentType>: <rate>, ...}
     effective.size: <value|R expression>
     bottleneck.size: <value|R expression>
@@ -12,7 +14,9 @@ CompartmentTypes:
 
 ## Description
 * `label` is a unique string identifier that is used to associate individual [Compartment](Compartment) objects as instances of this CompartmentType.
-* `transmission.rates` is a dictionary of [transmission](Transmission) rates from specific CompartmentTypes.  We assume that transmission rates are uniform over all instance of a specific CompartmentType.
+* `unsampled` is a numerical value of the number of unsampled infected compartments of a particular CompartmentType at time `t=0`.
+* `susceptible` is a numerical value of the number of susceptible uninfected compartments of a particular CompartmentType at `t=0`.
+* `branching.rates` is a dictionary of branching rates from specific CompartmentTypes. Depending on the model, branching rates can represent [cospeciation](Cospeciation) or [transmission](Transmission) rates .  We assume that branching rates are uniform over all instance of a specific CompartmentType.
 * `migration.rates` is a dictionary of [migration](Migration) rates from specific CompartmentTypes.  
 * `effective.size` (effective population size) determines the rate that [lineages](Lineages) coalesce to common ancestors within a Compartment of this type.  Specifically, the coalescence rate will be the reciprocal of this variable. 
   * If this is set to a numerical value, then we assume a constant rate of coalescence over time for an instance of the CompartmentType until it reaches the transmission event.  
