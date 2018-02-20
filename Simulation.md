@@ -17,9 +17,7 @@ The random events are the convergence of hosts back in time to transmission even
 * the intrinsic transmission rate of the CompartmentType of the source (beta).  
 * the number of sampled or unsampled infected individuals of the CompartmentType of the source
 * the number of uninfected individuals of the CompartmentType of the recipient
-These are all parameters that have to be specified by the user.
-
-For now, we assume that the total population size of hosts (*N*) is constant over time.  Suppose there is only one CompartmentType.  At time `0` (the present), the number of sampled infected hosts be *I*, unsampled infected hosts be *I'*, and uninfected hosts be *S*.  *N=I+I'+S* for all times `t`.  Let's say we've sampled two infected hosts at `t=0` (*I=2*) and that there are a total of *N=100* individuals in the population.  
+These are all parameters that have to be specified by the user.  For more details, please see the page on [Transmission](Transmission)
 
 In future work, we are going to allow pathogen lineages to vary in transmission rates through the LineageType object, which will introduce a fourth term into calculating the net transmission rate between source and recipient CompartmentTypes.
 
