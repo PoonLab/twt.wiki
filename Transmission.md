@@ -4,6 +4,13 @@ A transmission event comprises the following information:
 * recipient Compartment
 * bottleneck size
 
+A transmission event may involve the transmission from either a sampled or an unsampled host to an uninfected (susceptible) host.  As a result, every transmission increments the number of uninfected hosts by one.  The overall rate that a sampled host coalesces with another host is proportional to:
+* the intrinsic transmission rate of the CompartmentType of the source (beta).  
+* the number of sampled or unsampled infected individuals of the CompartmentType of the source
+* the number of uninfected individuals of the CompartmentType of the recipient
+These are all parameters that have to be specified by the user.  For more details, please see the page on [Transmission](Transmission)
+
+
 For now, we assume that the total population size of hosts (*N*) is constant over time.  Suppose there is only one CompartmentType.  At time `0` (the present), the number of sampled infected hosts be *I*, unsampled infected hosts be *I'*, and uninfected hosts be *S*.  *N=I+I'+S* for all times `t`.  Let's say we've sampled two infected hosts at `t=0` (*I=2*) and that there are a total of *N=100* individuals in the population.  
 
 ## Transmission Events
