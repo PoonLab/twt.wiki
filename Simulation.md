@@ -9,15 +9,29 @@ Second, *twt* fixes the transmission tree and simulates the pathogen tree within
 In general, simulations proceed back in time and consist of *fixed* and *random* events.  The timing of random events are determined by the rate parameters associated with each potential event, and we assume exponential waiting times (constant rates) to the next random event.  Fixed events are predetermined and override random events -- in other words, if the waiting time to any random event is further back in time than the next fixed event, then we resolve that fixed event and restart the simulation from that time point.
 
 
+## Simulating population dynamics
+
+Before we are able to simulate the "outer" (transmission) tree, we need to know how the sizes of the susceptible and infected populations for each CompartmentType change over time.  These numbers need to be specified by the user for time zero (present time) as parameters of the simulation model.  The user also provides the transmission rates (beta) between CompartmentTypes.  In order to simulate the trajectories of population sizes back in time, we need to draw the waiting times to transmission events until we reach the first infection.  
+
+1. Initialize `S_i` and `I_i` for each CompartmentType `i`.
+2. Calculate population-level transmission rates for every pair of CompartmentTypes `i` and `j` as `\beta * (S_j+1) * I_i)` where `i` is the source and `j` is the recipient CompartmentType index.
+3. Draw the waiting time to the next transmission event where the rate is the sum of all the above rates.
+4. Determine the CompartmentTypes between which the transmission occurs as the proportion of that rate to the total rate.  
+5. Record the time of this event, the source and recipient.
+6. Increment `S_j` and decrement `I_i`.
+7. Update time.
+8. If there are still two or more infected Compartments, go to step (2) -- note it may be less computationally expensive to just update the transmission rates, since we know which `i` and `j` CompartmentTypes were affected by the last transmission event (we can reuse most of the rates when there are many Types).
+9. Otherwise stop.
+
+This algorithm assumes that all individuals are immortal (no mortality) and a constant population (no migration from an external population).  We can relax these assumptions: for example, we eventually want to allow the user to specify a CompartmentType-specific mortality rate distribution, so that the time to death can be drawn for a potential source individual.
+
+
 ## Simulating the outer tree
 
-The fixed events for simulating the outer tree are the sampling times of the sampled hosts.  There must be, by definition, at least one sampled host at the initial time `t=0`.
+The outer tree is a transmission tree that relates Compartments with sampled infections.  From the previous step, we have already drawn transmission event times and directions from the probability distributions defined by the model.  The first step is to randomly assign the sampled Compartments to the transmission events (sampling events of the given Type uniformly without replacement).  When there are unsampled infected individuals for a given CompartmentType, there will be more transmission events than sampled Compartments of that Type. 
 
-The random events are the convergence of hosts back in time to transmission events.  These may involve the transmission from either a sampled or an unsampled host to an uninfected (susceptible) host.  As a result, every transmission increments the number of uninfected hosts by one.  The overall rate that a sampled host coalesces with another host is proportional to:
-* the intrinsic transmission rate of the CompartmentType of the source (beta).  
-* the number of sampled or unsampled infected individuals of the CompartmentType of the source
-* the number of uninfected individuals of the CompartmentType of the recipient
-These are all parameters that have to be specified by the user.  For more details, please see the page on [Transmission](Transmission)
+Next, the assigned transmission events need to be resolved into a transmission tree.  For a given event, the source CompartmentType has already been determined at the previous stage.  We assume that every member of that source CompartmentType is equally likely to be the source individual, for both unsampled and sampled members of that Type.  If the source is unsampled, then we note this as a singleton node in the transmission tree, potentially with a change in Type.  If the source is sampled, then we have a bifurcating node in the transmission tree. 
+
 
 In future work, we are going to allow pathogen lineages to vary in transmission rates through the LineageType object, which will introduce a fourth term into calculating the net transmission rate between source and recipient CompartmentTypes.
 
