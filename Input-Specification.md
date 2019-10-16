@@ -42,7 +42,7 @@ A compartment represents a host individual that can carry one or more pathogen l
      * `dist` - when prefixed with `d`, specifies a R function for the density of a probability distribution function, *e.g.*, `dexp`.
      * `hyperparameters`
         * a named list of hyperparameter values
-  * `popn.growth.dynamics` - a piecewise linear model of Lineage population size within a Compartment of this Type, parameterized in forward time (from time of infection).
+  * `popn.growth.dynamics` - a piecewise linear model of Lineage population size within a Compartment of this Type, parameterized in forward time (from time of infection).  If not specified (`NULL` value) then *twt* will use the `coalescent.rate` to draw waiting times to coalescent events. 
      * `piece1` - an arbitrary label for the first linear piece
         * `startTime` - lower time bound of this piece
         * `startPopn` - population size at lower (less recent) time
