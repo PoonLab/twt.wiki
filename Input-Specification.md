@@ -4,12 +4,14 @@ A simulation is configured with a [YAML](http://yaml.org/) specification file.  
 
 ### Origin Times
 
-The origin times field of the YAML file is where we specify the starting conditions and time scale of the simulation.  We specify parameters under the following hierarchy:
+The origin times field of the YAML file is where we specify the starting conditions and time scale of the simulation.  
+
+#### Specification:
 * `LineageType`
   * `start` - the number of simulation time units between the origin of this LineageType and the most recent sample (zero in reverse time).
   * `susceptibles` - the number of susceptible individuals per CompartmentType at time `start`
 
-Example:
+#### Example:
 ```yaml
 OriginTimes:
   'virus':
@@ -23,6 +25,7 @@ OriginTimes:
 
 A compartment represents a host individual that can carry one or more pathogen lineages.  A CompartmentType is a class of compartments that is defined by specific rate parameter values, such as a [coalescence rate](Coalescence).  In a strict sense, it is a convenience class for replicating parameter values across a number of Compartment objects.  
 
+#### Specification:
 * `name` - a unique label for the CompartmentType
   * `branching.rates` - in reverse time, these are the rates that a Lineage moves from a recipient Compartment (where a new infection was established) of any other Type to a source Compartment of this Type.  Specified as an expression that can be appended to the R command `list`.
   * `migration.rates` - in reverse time, these are the rates that a Lineage moves from a recipient Compartment (already infected) of any other Type to a source Compartment of this Type.  Specified as an expression that can be appended to the R command `list`.
@@ -41,10 +44,71 @@ A compartment represents a host individual that can carry one or more pathogen l
         * `slope` - alternate parameterization, change in population size per unit time
         * `intercept` - alternate parameterization, population size at time zero
 
+#### Example:
+```yaml
+CompartmentTypes:
+  'blood':                                        # blood no transmission to blood - transmission is to uninfected cell
+    branching.rates: (blood=0.0, tissue=0.2)     # infection of a cell (transmission rate from blood -> cell)
+    migration.rates: (blood=0.0, tissue=0.0)   
+    coalescent.rate: 1.5                        # default rate to generate coalescent waiting times (no given death.rate.distr and/or popn.growth.dynamics) of lineages within this compartment
+    bottleneck.size: 1                            # assume a single virus enters an uninfected cell
+    death.rate.distr:                             # if this is not given, not allowed to use linear population growth dynamics to calculate coalescent times
+    wait.time.distr:                              # distribution of waiting time between infection time and first sampling time of a Compartment
+      distr: 'exp'
+      hyperparameters:
+        - rate: 20
+    popn.growth.dynamics:                         # no replication in blood 
+      piece1:
+        - startTime: 0
+        - startPopn: 1
+        - endTime: 20
+        - endPopn: 300
+      piece2:
+        - startTime: 20
+        - startPopn: 300
+```
+
 
 ### Compartment
 
 A [Compartment](Compartment) is an individual instance of a [CompartmentType](CompartmentType).  A [Lineage](Lineage) object representing an individual pathogen is contained within one and only one [Compartment](Compartment) at any time during the simulation, although it may switch to another Compartment due to [transmission](Transmission) or [migration](Migration).
+
+#### Specification:
+* `type` - must match one of the CompartmentType labels
+  * `source` - (optional) a reference to the label of another Compartment; used to manually specify a transmission history
+  * `branching.time` - (optional) the time of the transmission event in reverse (coalescent) time; used to manually specify a transmission history.
+  * `replicates` - a convenience method for quickly copying identical Compartments for this Type.  Usually *not*  used in combination with `source` and `branching.time`.
+
+#### Examples
+
+This quickly populates the `host` CompartmentType with 10 identical Compartments.  
+```yaml
+Compartments:
+  'I':
+    type: host
+    replicates: 10
+```
+
+This manually specifies a "transmission chain" from `A` to `B` to `C`:
+```yaml
+Compartments:
+  'A':
+    type: host
+    source: NA
+    branching.time: NA
+    replicates: 1
+  'B':
+    type: host
+    source: A
+    branching.time: 3.0
+    replicates: 1
+  'C': 
+    type: host
+    source: B
+    branching.time: 1.0 
+    replicates: 1
+```
+
 
 ### Lineage Type
 
@@ -52,29 +116,35 @@ A [LineageType](LineageType) is a class of lineages that are defined by specific
 
 ### Lineage 
 
-A [Lineage](Lineage) represents an individual pathogen lineage that may be [transmitted](Transmission) or [migrate](Migration) between different [Compartments](Compartment).  A lineage has a [sampling time](SamplingTime) that is measured in reverse time relative to the most recent lineage sample.
+A [Lineage](Lineage) represents an individual pathogen lineage that may be [transmitted](Transmission) or [migrate](Migration) between different [Compartments](Compartment).  A lineage has a [sampling time](SamplingTime) that is measured in reverse time relative to the most recent lineage sample.  Note that we are only simulating sampled Lineages in reverse time - there may be any number of unsampled Lineages that we will ignore.
 
-## Examples
+#### Specification
 
-Basic within-host coalescent:
+* `label` - a unique label for a Lineage
+  * `type` - reference to a LineageType (not yet implemented)
+  * `sampling.time` - the time that the Lineage was sampled, in reverse (coalescent) time.
+  * `location` - a reference to the unique label of a Compartment where the Lineage was sampled
+  * `replicates` - a convenient method to copy multiple Lineage objects with the exact same values - *twt* will generate a unique label for each replicate under the following format: `<location>__<label>_<replicate #>`
+
+#### Examples
+
+The following creates a total of 5 Lineage objects, of which 3 were sampled from host `A` with the unique labels `A__1_1`, `A__1_2` and `A__1_3`:
 ```yaml
-CompartmentType:
-  'host':
-    transmission.rates: ()
-    migration.rates: ()
-    effective.size: 10  # 0.1 coalescence rate per lineage pair
-    bottleneck.size: undefined  # not relevant
-Compartments:
-  'A':
-    type: host
-    source: undefined
-    inf.time: undefined
-    sampling.time: 0.0
-    pop.size: 1
 Lineages:
   '1':
-    type: undefined
+    type: virus
+    sampling.time: (0.0, 2.0, 3.0)
+    location: A
+    replicates: 3
+  '2':
+    type: virus
     sampling.time: 0.0
-    host: A
-    pop.size: 100
+    location: B
+    replicates: 1
+  '3':
+    type: virus
+    sampling.time: 0.0
+    location: C
+    replicates: 1
 ```
+
