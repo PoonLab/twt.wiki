@@ -76,7 +76,7 @@ CompartmentTypes:
 ```
 
 
-### Compartment
+### Compartments
 
 A [Compartment](Compartment) is an individual instance of a [CompartmentType](CompartmentType).  A [Lineage](Lineage) object representing an individual pathogen is contained within one and only one [Compartment](Compartment) at any time during the simulation, although it may switch to another Compartment due to [transmission](Transmission) or [migration](Migration).
 
