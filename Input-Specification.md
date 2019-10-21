@@ -80,6 +80,8 @@ CompartmentTypes:
 
 A [Compartment](Compartment) is an individual instance of a [CompartmentType](CompartmentType).  A [Lineage](Lineage) object representing an individual pathogen is contained within one and only one [Compartment](Compartment) at any time during the simulation, although it may switch to another Compartment due to [transmission](Transmission) or [migration](Migration).
 
+**Important:** This field is only used to describe Compartments from which at least one Lineage has been sampled. There can be any number of *unsampled* Compartments that will be induced from the starting conditions specified in the `OriginTime` field.
+
 #### Specification:
 * `type` - must match one of the CompartmentType labels
   * `source` - (optional) a reference to the label of another Compartment; used to manually specify a transmission history
