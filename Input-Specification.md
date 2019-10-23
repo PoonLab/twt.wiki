@@ -3,7 +3,7 @@
 A simulation is configured with a [YAML](http://yaml.org/) specification file.  If there is no input tree, then a host tree is simulated from this configuration before the simulation of lineage coalescence.  If an input tree is provided by the user, then the program will skip directly to the lineage simulation stage.  The YAML file can comprise of the following components:
 
 * [OriginTimes](Input-Specification#origin-times)
-* [CompartmentTypes](Input-Specification#Compartment-Types)
+* [CompartmentTypes](Input-Specification#compartment-type)
 * [Compartments](Input-Specification#Compartments)
 * [LineageTypes](Input-Specification#LineageTypes)
 * [Lineages](Input-Specification#Lineages)
