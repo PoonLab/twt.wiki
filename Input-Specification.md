@@ -3,7 +3,7 @@
 A simulation is configured with a [YAML](http://yaml.org/) specification file.  If there is no input tree, then a host tree is simulated from this configuration before the simulation of lineage coalescence.  If an input tree is provided by the user, then the program will skip directly to the lineage simulation stage.  The YAML file can comprise of the following components:
 
 * [OriginTimes](Input-Specification#origin-times)
-* [CompartmentTypes](Input-Specification#CompartmentTypes)
+* [CompartmentTypes](Input-Specification#Compartment-Types)
 * [Compartments](Input-Specification#Compartments)
 * [LineageTypes](Input-Specification#LineageTypes)
 * [Lineages](Input-Specification#Lineages)
@@ -38,11 +38,11 @@ A compartment represents a host individual that can carry one or more pathogen l
   * `migration.rates` - in reverse time, these are the rates that a Lineage moves from a recipient Compartment (already infected) of any other Type to a source Compartment of this Type.  Specified as an expression that can be appended to the R command `list`.
   * `bottleneck.size` - a positive integer value that indicates the maximum number of Lineages that can be transmitted from a source to recipient Compartment.  In reverse (coalescent) time, this limits the number of Lineages that can be followed into the source Compartment.
   * `coalescent.rate` - the rate that Lineages in the same Compartment of this Type coalesce to a common ancestor
-  * `wait.time.distr` - a probability distribution of waiting times between the infection time and first sampling time for a Compartment of this Type.
+  * `wait.time.distr` - a probability distribution of waiting times between the infection time and first Lineage sampling time for a Compartment of this Type.  We allow the user to specify a distribution instead of just a rate parameter, which implicitly assumes an exponential waiting time distribution; for example, 
      * `dist` - when prefixed with `d`, specifies a R function for the density of a probability distribution function, *e.g.*, `dexp`.
      * `hyperparameters`
         * a named list of hyperparameter values
-  * `popn.growth.dynamics` - a piecewise linear model of Lineage population size within a Compartment of this Type, parameterized in forward time (from time of infection).  If not specified (`NULL` value) then *twt* will use the `coalescent.rate` to draw waiting times to coalescent events. 
+  * `popn.growth.dynamics` - (optional) a piecewise linear model of Lineage population size within a Compartment of this Type, parameterized in forward time (from time of infection).  This is provided for the user to be able to have varying coalescent rates (population size) within a compartment over time.  If not specified (`NULL` value) then *twt* will use the `coalescent.rate` to draw waiting times to coalescent events. 
      * `piece1` - an arbitrary label for the first linear piece
         * `startTime` - lower time bound of this piece
         * `startPopn` - population size at lower (less recent) time
