@@ -2,30 +2,31 @@
 
 A simulation is configured with a [YAML](http://yaml.org/) specification file.  If there is no input tree, then a host tree is simulated from this configuration before the simulation of lineage coalescence.  If an input tree is provided by the user, then the program will skip directly to the lineage simulation stage.  The YAML file can comprise of the following components:
 
-* [OriginTimes](Input-Specification#origin-times)
+* [InitialConditions](Input-Specification#initial-conditions)
 * [CompartmentTypes](Input-Specification#compartment-type)
 * [Compartments](Input-Specification#Compartments)
 * [LineageTypes](Input-Specification#LineageTypes)
 * [Lineages](Input-Specification#Lineages)
 
 
-### OriginTimes
+### Initial Conditions
 
-The origin times field of the YAML file is where we specify the starting conditions and time scale of the simulation.  
+The `InitialConditions` field of the YAML file is where we specify the starting conditions and time scale of the simulation.
 
 #### Specification:
-* `LineageType`
-  * `start` - the number of simulation time units between the origin of this LineageType and the most recent sample (zero in reverse time).
-  * `susceptibles` - the number of susceptible individuals per CompartmentType at time `start`
+* `originTime` - the number of simulation time units between the origin of this LineageType and the most recent sample (zero in reverse time).
+* `size` - the number of individuals per CompartmentType at `originTime`
+  * CompartmentType `name`: value (positive integer)
+* `indexType` - CompartmentType of index case (*i.e.*, first infected individual Compartment).  Note this single individual is deducted from the corresponding `size` value at the start of simulation.
 
 #### Example:
 ```yaml
-OriginTimes:
-  'virus':
-    start: 10.0  # duration of simulation
-    susceptibles:
-      - host1: 49
-      - host2: 50
+InitialConditions:
+  originTime: 10.0  # duration of simulation
+  size:
+    host1: 50
+    host2: 50
+  indexType: host1
 ```
 
 ### Compartment Type
