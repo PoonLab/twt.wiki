@@ -137,7 +137,7 @@ Note that we are only simulating sampled Lineages in reverse time - there may be
 * `label` - a unique label for a Lineage
   * `type` - reference to a LineageType (**not yet implemented**)
   * `sampling.time` - the time that the Lineage was sampled, in reverse (coalescent) time.  The user can also specify different sampling times for replicate Lineages with the following format: 
-  * `location` - a reference to the unique label of a Compartment where the Lineage was sampled.  **Note** that if replicate Compartments were specified, then the same label should be used here.  The `replicate` argument will assign the same number of replicate Lineages to *each* replicate Compartment that was generated.  For example, if we set `replicates: 10` for Compartment `host`, and `replicates: 3` for Lineage `virus`, then there will be a total of 30 Lineages (3 for every Compartment).
+  * `location` - a reference to the unique label of a Compartment where the Lineage was sampled.  **Note** that if replicate Compartments were specified, then the same base label should be used here (*e.g.*, "virus" and not "virus_2").  The `replicate` argument will assign the same number of replicate Lineages to *each* replicate Compartment that was generated.  For example, if we set `replicates: 10` for Compartment `host`, and `replicates: 3` for Lineage `virus`, then there will be a total of 30 Lineages (3 for every Compartment).
   * `replicates` - a convenient method to copy multiple Lineage objects with the exact same values - *twt* will generate a unique label for each replicate under the following format: `<location>__<label>_<replicate #>`
 
 #### Examples
