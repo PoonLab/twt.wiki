@@ -86,7 +86,7 @@ A [Compartment](Compartment) is an individual instance of a [CompartmentType](Co
 * `type` - must match one of the CompartmentType labels
   * `source` - (optional) a reference to the label of another Compartment; used to manually specify a transmission history
   * `branching.time` - (optional) the time of the transmission event in reverse (coalescent) time; used to manually specify a transmission history.
-  * `replicates` - a convenience method for quickly copying identical Compartments for this Type.  Usually *not*  used in combination with `source` and `branching.time`.
+  * `replicates` - (optional) a convenience method for quickly copying identical Compartments for this Type.    Otherwise defaults to 1.
 
 #### Examples
 
