@@ -36,6 +36,7 @@ A compartment represents a host individual that can carry one or more pathogen l
 #### Specification:
 * `name` - a unique label for the CompartmentType
   * `branching.rates` - in reverse time, these are the rates that a Lineage moves from a recipient Compartment (where a new infection was established) of any other Type to a source Compartment of this Type.  Specified as an expression that can be appended to the R command `list`.
+    * `time` - in reverse time, this is used when time-heterogeneous rate are required for the CompartmentType.  Specified as an expression that can be appended to the R command `list`.
   * `migration.rates` - in reverse time, these are the rates that a Lineage moves from a recipient Compartment (already infected) of any other Type to a source Compartment of this Type.  Specified as an expression that can be appended to the R command `list`.
   * `bottleneck.size` - a positive integer value that indicates the maximum number of Lineages that can be transmitted from a source to recipient Compartment.  In reverse (coalescent) time, this limits the number of Lineages that can be followed into the source Compartment.
   * `coalescent.rate` - the rate that Lineages in the same Compartment of this Type coalesce to a common ancestor
@@ -74,6 +75,11 @@ CompartmentTypes:
       piece2:
         - startTime: 20
         - startPopn: 300
+
+  'tissue':
+    branching.rates: 
+      20: (blood=0.0, tissue=0.02)     # infection of a cell from simulation time 20 to 10 (transmission rate from cell -> cell)
+      10: (blood=0.0, tissue=0.002)      # infection of a cell from simulation time 10 to 0 (transmission rate from cell -> cell)
 ```
 
 
